@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>AntiForensics Library · application extraction support search</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="search applications by forensic extraction support, data kinds and platform. one page, no trackers.">
+
+<link rel="canonical" href="https://antiforensics.vio.gay/applications.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AntiForensics Library · application extraction support search">
+<meta property="og:description" content="search applications by extraction support, data kinds and platform. no trackers.">
+<meta property="og:url" content="https://antiforensics.vio.gay/applications.html">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.png" sizes="any" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+
+<link rel="alternate" type="application/json" href="https://daf-public-data.web.app/apps.json" title="the application index">
+
+
+<link href="https://vio.gay/style/style.css" rel="stylesheet" type="text/css" media="all">
+<link rel="stylesheet" href="style.css">
+
+<style id="bootcss">
+  html,body{margin:0;min-height:100%;background:#000;color:#c3b1e1}
+</style>
+<noscript><style>.boot{display:none}</style></noscript>
+</head>
+<body class="picking">
+
+<div id="container">
+  <div id="content">
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title">The AntiForensics Library</h2>
+      <p>The AntiForensics Library is a lookup tool to search for phone models, chipsets, versions, and apps to identify if they can be hacked by currently known police tools. Each record contains as much extracted data as possible: Capabilities, method of hacking, notes, and more. This tool currently indexes 48,878 records.</p>
+      <p>Read the full writeup <a href="https://vio.gay/posts/digital-antiforensics">here</a>.</p>
+    </section>
+
+    <nav class="topnav" aria-label="pages">
+      <a href="./">Phone Search</a>
+      <a href="applications.html" aria-current="page">Application Search</a>
+    </nav>
+
+    <noscript>
+      <div class="nojs">
+        <p>enable javascript to use the application search, or download the whole dataset below.</p>
+        <div class="nojs-files"><a href="https://daf-public-data.web.app/apps.json" download>json</a><a href="https://daf-public-data.web.app/apps.csv" download>csv</a><a href="https://daf-public-data.web.app/apps.xml" download>xml</a><a href="https://daf-public-data.web.app/apps.yml" download>yml</a></div>
+      </div>
+    </noscript>
+
+    <div class="wrap" id="app">
+      <div class="layout" id="layout">
+        <aside class="rail" id="rail">
+          <div class="railhead">
+            <div class="search-bar">
+              <div class="field">
+                <textarea id="q" rows="1" aria-label="search applications" placeholder="Search applications.." autocomplete="off" spellcheck="false"></textarea>
+              </div>
+            </div>
+            <details class="filters" id="filterbox">
+              <summary>filters</summary>
+              <label>source
+                <select id="source"><option value="all" selected>any</option></select>
+              </label>
+              <label>platform
+                <select id="platform"><option value="all" selected>any</option></select>
+              </label>
+              <label>data kind
+                <select id="datakind"><option value="all" selected>any</option></select>
+              </label>
+              <label>extraction
+                <select id="extraction"><option value="all" selected>any</option></select>
+              </label>
+              <label>sort
+                <select id="sort">
+                  <option value="relevance" selected>relevance</option>
+                  <option value="name">name</option>
+                  <option value="kinds">most data kinds</option>
+                  <option value="id">application id</option>
+                </select>
+              </label>
+            </details>
+            <div class="railbar">
+              <span id="count" class="count" role="status" aria-live="polite">loading…</span>
+              <button type="button" id="clearf" class="linkish">reset</button>
+            </div>
+          </div>
+          <ol class="results" id="results"><li class="empty">loading the application list…</li></ol>
+        </aside>
+
+        <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="resize the result list" tabindex="0"></div>
+
+        <main class="detail" id="detail">
+          <button type="button" class="back" id="back">&larr; results</button>
+          <div id="reader">
+            <div class="idle"><b>loading…</b><span>the application list is on its way</span></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="mirror.js"></script>
+<script src="app-exports.js"></script>
+<script src="apps.js"></script>
+</body>
+</html>

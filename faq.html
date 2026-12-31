@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirror list</title>
+<link rel="canonical" href="https://antiforensics.vio.gay/faq.html">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link href="https://vio.gay/style/style.css" rel="stylesheet" type="text/css" media="all">
+<link rel="stylesheet" href="style.css">
+<style>
+  #content{align-items:center;justify-content:flex-start}
+  main{width:min(100%,48rem);padding:24px;text-align:center}
+  h1{margin:0;color:var(--head);font:bold clamp(24px,4vw,40px)/1.2 var(--font)}
+  p{margin:16px 0 0}
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="content">
+    <main>
+      <h1>FAQ</h1>
+      <blockquote><em>how does this site work?</em></blockquote>
+      <p>this site is fully static html/css/js, the frontend is hosted on github pages and makes remote calls to a list of mirrors to retrieve the data.</p>
+      <blockquote><em>how did you obtain the data?</em></blockquote>
+      <p>i retrieved the data by reverse engineering and extracting it from XRY Pro 11.7 and MOBILedit 9.8.2. the full writeup is on my <a href="https://vio.gay/posts/digital-antiforensics">blog</a>.
+      <blockquote><em>my device/app isn't listed here</em></blockquote>
+      <p>that means your device isn't supported for extraction in the listed verisons. <strong>this does not mean you're safe.</strong> your device/app could still be supported by other digital forensics products, it could become supported in a later version.</p>
+      <blockquote><em>what do any of these terms mean? BFU, AFU, etc..</em></blockquote>
+      <p>most terms here can be looked up in google or duckduckgo or whatever, if there's a term you can't find out what it means then i'd be glad to help, <a href="https://vio.gay/about">reach out.</a>
+        <hr>
+        <p>Back to the <a href="/">AntiForensics Library</a> | Back to <a href="https://vio.gay">vio's site</a></p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

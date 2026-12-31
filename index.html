@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>AntiForensics Library · device extraction support search</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="search device manuals by extraction support, capabilities and notes in 12 languages.">
+
+<link rel="canonical" href="https://antiforensics.vio.gay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AntiForensics Library · device extraction support search">
+<meta property="og:description" content="search device manuals by extraction support, capabilities and notes in 12 languages.">
+<meta property="og:url" content="https://antiforensics.vio.gay/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.png" sizes="any" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+
+<link rel="alternate" type="application/json" href="https://daf-public-data.web.app/data.json" title="the whole corpus">
+<link rel="alternate" type="application/json" href="https://daf-public-data.web.app/apps.json" title="the application index">
+
+
+<link href="https://vio.gay/style/style.css" rel="stylesheet" type="text/css" media="all">
+<link rel="stylesheet" href="style.css">
+
+<style id="bootcss">
+  html,body{margin:0;min-height:100%;background:#000;color:#c3b1e1}
+  .boot{position:fixed;inset:0;display:none;place-items:center;background:#000;z-index:9}
+  .boot.show{display:grid}
+  .boot-in{width:min(320px,72vw);text-align:center;font-family:"Courier New",Courier,monospace;font-size:13px}
+  .boot-bar-row{display:flex;align-items:center;gap:10px}
+  .boot-bar{flex:1;height:2px;background:#2a2340;overflow:hidden}
+  .boot-bar i{display:block;height:100%;width:0;background:#ffc000}
+  .boot-rows{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11.5px;color:#7d6f9c}
+  .boot-rows span:last-child{text-align:right}
+  .boot-err{margin:10px 0 0;padding:6px 8px;border:1px dashed #9d8ac0;color:#c98fa8;font-size:11px;white-space:pre-wrap;text-align:left}
+</style>
+<noscript><style>.boot{display:none}</style></noscript>
+</head>
+<body class="picking">
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-in">
+  <div class="boot-bar-row">
+    <div class="boot-bar"><i id="bootbar"></i></div>
+  </div>
+    <div class="boot-rows">
+      <span id="bootbytes"></span><span id="boottime">0.0s</span>
+    </div>
+    <pre class="boot-err" id="booterr" hidden></pre>
+  </div>
+</div>
+
+<div id="container">
+  <div id="content">
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title">The AntiForensics Library</h2>
+      <p>The AntiForensics Library is a lookup tool to search for phone models, chipsets, versions, and apps to identify if they can be hacked by currently known police tools. Each record contains as much extracted data as possible: Capabilities, method of hacking, notes, and more. This tool currently indexes 48,878 records.</p>
+      <p><a href="https://vio.gay/posts/digital-antiforensics">Original writeup</a> | <a href="/mirrors.html">Full data mirrors</a> | <a href="/faq.html">FAQ</a> | Published by <a href="https://vio.gay">Vio W.H</a></p>
+    </section>
+
+    <nav class="topnav" aria-label="pages">
+      <a href="./" aria-current="page">Phone Search</a>
+      <a href="applications.html">Application Search</a>
+    </nav>
+
+    <noscript>
+      <div class="nojs">
+        <p>enable javascript to use the search, or download the whole dataset below.</p>
+        <div class="nojs-files"><a href="https://daf-public-data.web.app/data.json" download>json</a></div>
+      </div>
+    </noscript>
+
+    <div class="wrap" id="app">
+      <div class="layout" id="layout">
+        <aside class="rail" id="rail">
+          <div class="railhead">
+            <div class="search-bar">
+              <div class="field">
+                <textarea id="q" rows="1" aria-label="search forensic documents and devices" placeholder="Search.." autocomplete="off" spellcheck="false"></textarea>
+              </div>
+            </div>
+            <details class="filters" id="filterbox">
+              <summary>filters</summary>
+              <label>match in
+                <select id="scope">
+                  <option value="all" selected>everything</option>
+                  <option value="title">name</option>
+                  <option value="value">properties</option>
+                  <option value="note">notes</option>
+                  <option value="caps">capabilities</option>
+                </select>
+              </label>
+              <label>support
+                <select id="support">
+                  <option value="all" selected>any</option>
+                  <option value="3">full only</option>
+                  <option value="2">partial present</option>
+                  <option value="1">unsupported present</option>
+                </select>
+              </label>
+              <label>section
+                <select id="section"><option value="all" selected>any</option></select>
+              </label>
+              <label>feature
+                <select id="feature"><option value="all" selected>any</option></select>
+              </label>
+              <label>sort
+                <select id="sort">
+                  <option value="relevance" selected>relevance</option>
+                  <option value="name">name</option>
+                  <option value="rows">most rows</option>
+                  <option value="caps">most capabilities</option>
+                  <option value="full">most full support</option>
+                </select>
+              </label>
+              <label>match
+                <select id="mode">
+                  <option value="smart" selected>smart</option>
+                  <option value="basic">basic</option>
+                  <option value="regex">regex</option>
+                </select>
+              </label>
+            </details>
+            <div class="railbar">
+              <span id="count" class="count" role="status" aria-live="polite">loading…</span>
+              <button type="button" id="clearf" class="linkish">reset</button>
+            </div>
+          </div>
+          <ol class="results" id="results"><li class="empty">loading the device list…</li></ol>
+        </aside>
+
+        <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="resize the result list" tabindex="0"></div>
+
+        <main class="detail" id="detail">
+          <button type="button" class="back" id="back">&larr; results</button>
+          <div id="reader">
+            <div class="idle"><b>loading…</b><span>the device list is on its way</span></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="mirror.js"></script>
+<script src="exports.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
